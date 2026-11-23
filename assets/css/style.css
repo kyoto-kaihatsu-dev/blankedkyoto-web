@@ -133,6 +133,8 @@ footer { text-align: left; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Availability grid (booking pages) */
+.avail-table { table-layout: fixed; }
+.avail-table th:first-child { width: 22%; }
 .avail-table th, .avail-table td { text-align: center; }
 .avail-table td.avail-open { color: #2e7d32; font-weight: 700; }
 .avail-table td.avail-few { color: #e65100; font-weight: 700; }
