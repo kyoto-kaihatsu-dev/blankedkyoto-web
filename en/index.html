@@ -401,24 +401,63 @@ Thirty seconds from Exit 6 of Gion-Shijo Station in Kyoto's Gion district, we of
 <thead><tr><th scope="col">Date</th><th scope="col">10:00</th><th scope="col">12:00</th><th scope="col">14:00</th><th scope="col">16:00</th><th scope="col">18:00</th></tr></thead>
 <tbody id="availability-body"></tbody>
 </table>
-<p class="note">&#9675; Available / &#9651; Few left / &#215; Full / &#8722; Closed or finished. Availability is a guide, updated about every 10 minutes. Bookings made by phone or in person may not be reflected. <span id="availability-updated"></span></p>
+<p class="note">&#9675; Available / &#9651; Few left / &#215; Full / &#8722; Closed or finished. Availability is a guide, updated about every 10 minutes. Bookings made by phone or in person may not be reflected. Tap a &#9675; or &#9651; to book that time slot. <span id="availability-updated"></span></p>
 <p><a class="cta" href="/en/booking">Book here</a></p>
 </div>
 <script>
 (function(){
-  var url='https://docs.google.com/spreadsheets/d/13Sf9AFWWBn5lRiq-O4ewVdhCx5qPrrww3vnrO9Bfxuo/gviz/tq?tqx=out:json&sheet=%E7%A9%BA%E3%81%8D%E7%8A%B6%E6%B3%81';
-  fetch(url).then(function(r){return r.text();}).then(function(t){
-    var json=JSON.parse(t.substring(t.indexOf('{'), t.lastIndexOf('}')+1));
-    var rows=json.table.rows; if(!rows||rows.length<3) return;
+  var SHEET='https://docs.google.com/spreadsheets/d/13Sf9AFWWBn5lRiq-O4ewVdhCx5qPrrww3vnrO9Bfxuo/gviz/tq?tqx=out:json&sheet=';
+  var GUIDE='https://www.jalan.net/activity/official/spt_guide000000231178/';
+  var SLOTS=['10:00','12:00','14:00','16:00','18:00'];
+  var NAMES={shiori:'Bookmark',omamori:'Omamori charm',sacoche:'Sacoche bag',charm:'Marker charm',charm_pair:'Marker charm (pair discount)'};
+  var wmap={'月':'Mon','火':'Tue','水':'Wed','木':'Thu','金':'Fri','土':'Sat','日':'Sun'};
+  function fetchTab(name){ return fetch(SHEET+encodeURIComponent(name)).then(function(r){return r.text();}).then(function(t){ return JSON.parse(t.substring(t.indexOf('{'), t.lastIndexOf('}')+1)); }); }
+  var availJ=null, linksJ=null, settled=0;
+  function done(){ settled++; if(settled===2) render(); }
+  fetchTab('\u7a7a\u304d\u72b6\u6cc1').then(function(j){ availJ=j; done(); }).catch(function(){ done(); });
+  fetchTab('\u4e88\u7d04\u30ea\u30f3\u30af').then(function(j){ linksJ=j; done(); }).catch(function(){ done(); });
+  function linkMap(){
+    var map={};
+    if(!linksJ||!linksJ.table||!linksJ.table.rows) return map;
+    var rows=linksJ.table.rows;
+    for(var i=2;i<rows.length;i++){
+      var c=rows[i].c; if(!c||!c[0]||!c[0].v||!c[1]||!c[1].v) continue;
+      var d=String(c[0].v), plan=String(c[1].v);
+      for(var j=2;j<=6;j++){
+        var cell=c[j]?String(c[j].v||''):'';
+        if(!cell) continue;
+        var parts=cell.split('|');
+        var bySlot=(map[d]=map[d]||{});
+        (bySlot[SLOTS[j-2]]=bySlot[SLOTS[j-2]]||[]).push({plan:plan,url:parts[0],price:parts[1]||''});
+      }
+    }
+    return map;
+  }
+  function render(){
+    if(!availJ||!availJ.table) return;
+    var rows=availJ.table.rows; if(!rows||rows.length<3) return;
+    var links=linkMap();
     var sym={open:'\u25cb',few:'\u25b3',full:'\u00d7',closed:'\u2212',past:'\u2212'};
-    var wmap={'月':'Mon','火':'Tue','水':'Wed','木':'Thu','金':'Fri','土':'Sat','日':'Sun'};
     var tb=document.getElementById('availability-body'); var html='';
     for(var i=2;i<rows.length;i++){
       var c=rows[i].c; if(!c||!c[0]||!c[0].v) continue;
       var d=String(c[0].v); var w=c[1]?String(c[1].v||''):'';
       if(wmap) w=wmap[w]||w;
       html+='<tr><th scope="row">'+d.substring(5).replace('-','/')+' ('+w+')</th>';
-      for(var j=2;j<=6;j++){ var s=c[j]?String(c[j].v||''):''; html+='<td class="avail-'+s+'">'+(sym[s]||'\u2212')+'</td>'; }
+      for(var j=2;j<=6;j++){
+        var s=c[j]?String(c[j].v||''):'';
+        var mark=sym[s]||'\u2212';
+        if(s==='open'||s==='few'){
+          var entries=(links[d]||{})[SLOTS[j-2]];
+          if(entries&&entries.length){
+            html+='<td class="avail-'+s+'"><button type="button" class="avail-cell" data-d="'+d+'" data-s="'+SLOTS[j-2]+'" data-w="'+w+'">'+mark+'</button></td>';
+          }else{
+            html+='<td class="avail-'+s+'"><a class="avail-cell" href="'+GUIDE+'" target="_blank" rel="noopener" data-cta="avail_book_jalan">'+mark+'</a></td>';
+          }
+        }else{
+          html+='<td class="avail-'+s+'">'+mark+'</td>';
+        }
+      }
       html+='</tr>';
     }
     if(!html) return;
@@ -427,7 +466,25 @@ Thirty seconds from Exit 6 of Gion-Shijo Station in Kyoto's Gion district, we of
     var gen=rows[0].c[1]&&rows[0].c[1].v?String(rows[0].c[1].v):'';
     var u=document.getElementById('availability-updated');
     if(u&&gen) u.textContent='('+gen.replace('T',' ').substring(0,16)+')';
-  }).catch(function(){});
+    var pop=document.createElement('div');
+    pop.id='avail-pop'; pop.hidden=true;
+    document.getElementById('availability').appendChild(pop);
+    tb.addEventListener('click', function(ev){
+      var btn=ev.target&&ev.target.closest?ev.target.closest('button.avail-cell'):null;
+      if(!btn) return;
+      var d=btn.getAttribute('data-d'), s=btn.getAttribute('data-s'), w=btn.getAttribute('data-w');
+      var entries=((links[d]||{})[s])||[];
+      var h='<div class="avail-pop-head"><span>'+d.substring(5).replace('-','/')+' ('+w+') '+s+ ' — book on Jalan'+'</span><button type="button" class="avail-pop-close" aria-label="Close">\u00d7</button></div>';
+      for(var k=0;k<entries.length;k++){
+        var e=entries[k];
+        h+='<a class="avail-pop-link" href="'+e.url+'" target="_blank" rel="noopener" data-cta="avail_book_jalan"><span>'+(NAMES[e.plan]||e.plan)+'</span><span>\u00a5'+e.price+ ' / person'+'</span></a>';
+      }
+      pop.innerHTML=h;
+      pop.hidden=false;
+      pop.querySelector('.avail-pop-close').addEventListener('click', function(){ pop.hidden=true; });
+      if(pop.scrollIntoView) pop.scrollIntoView({block:'nearest'});
+    });
+  }
 })();
 </script>
 
