@@ -182,4 +182,22 @@
   <xhtml:link rel="alternate" hreflang="x-default" href="https://blankedkyoto.com/private"/>
 </url>
 
+<url>
+  <loc>https://blankedkyoto.com/reviews</loc>
+  <lastmod>2026-12-15</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://blankedkyoto.com/reviews"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://blankedkyoto.com/reviews"/>
+</url>
+
+<url>
+  <loc>https://blankedkyoto.com/kyoto-experience-guide</loc>
+  <lastmod>2026-12-15</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://blankedkyoto.com/kyoto-experience-guide"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://blankedkyoto.com/kyoto-experience-guide"/>
+</url>
+
 </urlset>
