@@ -148,3 +148,49 @@ footer { text-align: left; }
 .avail-pop-link { display: flex; justify-content: space-between; gap: 12px; padding: 11px 4px; border-top: 1px solid #f0ece5; }
 .avail-pop-link span:last-child { color: #7a736a; }
 .avail-pop-link:hover { background: #faf8f4; }
+
+/* ---------- 2026-12-16: footer wordmark + booking CTA (design refs) ---------- */
+/* Woven warp-thread rule: fine vertical lines, like threads on a loom */
+footer {
+  background-image: repeating-linear-gradient(90deg, rgba(43,38,34,0.035) 0 1px, transparent 1px 14px);
+  padding-top: 48px;
+}
+.footer-wordmark {
+  max-width: 900px; margin: 0 auto 36px;
+  font-size: clamp(34px, 7.2vw, 64px);
+  letter-spacing: 0.14em; line-height: 1.15;
+  color: #2b2622; white-space: nowrap;
+}
+.footer-heading { border-bottom: 1px solid #e3ded5; padding-bottom: 6px; }
+.footer-inner li { margin-bottom: 8px; }
+
+.booking-cta {
+  margin-top: 72px; padding: 44px 32px 36px;
+  border-top: 1px solid #2b2622; border-bottom: 1px solid #e3ded5;
+  text-align: center;
+  background-image: repeating-linear-gradient(90deg, rgba(43,38,34,0.03) 0 1px, transparent 1px 14px);
+}
+.booking-cta-lead { font-size: 18px; letter-spacing: 0.06em; margin-bottom: 24px; }
+.booking-cta-actions { margin-bottom: 14px; }
+.booking-cta .cta { padding: 14px 36px; font-size: 15px; background: #faf8f4; }
+.booking-cta .cta-primary { background: #2b2622; color: #faf8f4; }
+.booking-cta .cta-primary:hover { background: #4a423a; }
+.booking-cta .note { margin-bottom: 0; }
+
+.sticky-cta { display: none; }
+@media (max-width: 600px) {
+  .booking-cta { padding: 36px 16px 28px; }
+  .booking-cta .cta { display: block; margin: 0 0 12px; padding: 16px; }
+  .footer-wordmark { letter-spacing: 0.1em; }
+  .sticky-cta {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: rgba(250,248,244,0.96); border-top: 1px solid #e3ded5;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .sticky-cta a {
+    flex: 1; text-align: center; padding: 15px 8px;
+    font-size: 14px; letter-spacing: 0.06em;
+  }
+  .sticky-cta a:first-child { background: #2b2622; color: #faf8f4; }
+  body { padding-bottom: 52px; }
+}
