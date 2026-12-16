@@ -327,7 +327,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 <thead><tr><th scope="col">Date</th><th scope="col">10:00</th><th scope="col">12:00</th><th scope="col">14:00</th><th scope="col">16:00</th><th scope="col">18:00</th></tr></thead>
 <tbody id="availability-body"></tbody>
 </table>
-<p class="note">&#9675; Available / &#9651; Few left / &#215; Full / &#8722; Closed or finished. Availability is a guide, updated about every 10 minutes. Bookings made by phone or in person may not be reflected. Tap a &#9675; or &#9651; to book that time slot on JapanTicket. <span id="availability-updated"></span></p>
+<p class="note">&#9675; Available / &#9651; Some bookings in / &#215; Full / &#9671; Request only (groups of 4+, by arrangement) / &#8722; Closed or finished. Availability is a guide, updated about every 10 minutes. Bookings made by phone or in person may not be reflected. Tap a &#9675; or &#9651; to book that time slot on JapanTicket. <span id="availability-updated"></span></p>
 </div>
 <script>
 (function(){
@@ -339,7 +339,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   function render(availJ){
     if(!availJ||!availJ.table) return;
     var rows=availJ.table.rows; if(!rows||rows.length<3) return;
-    var sym={open:'\u25cb',few:'\u25b3',full:'\u00d7',closed:'\u2212',past:'\u2212'};
+    var sym={open:'\u25cb',few:'\u25b3',full:'\u00d7',closed:'\u2212',past:'\u2212',request:'\u25c7'};
     var tb=document.getElementById('availability-body'); var html='';
     for(var i=2;i<rows.length;i++){
       var c=rows[i].c; if(!c||!c[0]||!c[0].v) continue;

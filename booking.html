@@ -317,8 +317,8 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 <h2>オンラインで予約する</h2>
 <p>
 <a class="cta" href="https://www.jalan.net/activity/official/spt_guide000000231178/" target="_blank" rel="noopener" data-cta="booking_jalan">じゃらんnetで予約する</a>
-<a class="cta" href="https://www.klook.com/ja/activity/220330-blankedkyoto-hand-weaving-experience/" target="_blank" rel="noopener" data-cta="booking_klook">Klookで予約する</a>
-<a class="cta" href="https://www.viator.com/tours/Kyoto/Kyoto-Mindful-Weaving-and-Omamori-Crafting/d332-352022P283" target="_blank" rel="noopener" data-cta="booking_viator">Viatorで予約する（英語）</a>
+<a class="cta" href="https://www.klook.com/ja/activity/220330-blankedkyoto-hand-weaving-experience/" target="_blank" rel="noopener" data-cta="booking_klook">Klookで予約する（Reserve for English）</a>
+<a class="cta" href="https://www.viator.com/tours/Kyoto/Kyoto-Mindful-Weaving-and-Omamori-Crafting/d332-352022P283" target="_blank" rel="noopener" data-cta="booking_viator">Viatorで予約する（Reserve for English）</a>
 <a class="cta" href="https://e.japanticket.com/shops/7378" target="_blank" rel="noopener" data-cta="booking_japanticket">JapanTicketで予約する</a>
 </p>
 <p class="note">予約サイトによって、コース構成・開催時刻・表示価格が異なる場合があります。ご予約前に各サイトの詳細をご確認ください。</p>
@@ -329,7 +329,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 <thead><tr><th scope="col">日付</th><th scope="col">10:00</th><th scope="col">12:00</th><th scope="col">14:00</th><th scope="col">16:00</th><th scope="col">18:00</th></tr></thead>
 <tbody id="availability-body"></tbody>
 </table>
-<p class="note">○ 空きあり／△ 残りわずか／× 満席／− 定休日・終了。空き状況は目安です（約10分ごとに更新）。お電話・店頭でのご予約分は反映されない場合があります。○・△をタップすると、その日時の予約（じゃらん）に進めます。<span id="availability-updated"></span></p>
+<p class="note">○ 空きあり／△ ご予約が入っております／× 満席／◇ リクエスト予約（4名様〜、要相談）／− 定休日・終了。空き状況は目安です（約10分ごとに更新）。お電話・店頭でのご予約分は反映されない場合があります。○・△をタップすると、その日時の予約（じゃらん）に進めます。<span id="availability-updated"></span></p>
 </div>
 <script>
 (function(){
@@ -364,7 +364,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     if(!availJ||!availJ.table) return;
     var rows=availJ.table.rows; if(!rows||rows.length<3) return;
     var links=linkMap();
-    var sym={open:'\u25cb',few:'\u25b3',full:'\u00d7',closed:'\u2212',past:'\u2212'};
+    var sym={open:'\u25cb',few:'\u25b3',full:'\u00d7',closed:'\u2212',past:'\u2212',request:'\u25c7'};
     var tb=document.getElementById('availability-body'); var html='';
     for(var i=2;i<rows.length;i++){
       var c=rows[i].c; if(!c||!c[0]||!c[0].v) continue;
@@ -506,8 +506,8 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 <p class="footer-heading">ご予約・SNS</p>
 <ul>
 <li><a href="https://www.jalan.net/activity/official/spt_guide000000231178/" target="_blank" rel="noopener" data-cta="booking_jalan">じゃらんnetで予約</a></li>
-<li><a href="https://www.klook.com/ja/activity/220330-blankedkyoto-hand-weaving-experience/" target="_blank" rel="noopener" data-cta="booking_klook">Klookで予約</a></li>
-<li><a href="https://www.viator.com/tours/Kyoto/Kyoto-Mindful-Weaving-and-Omamori-Crafting/d332-352022P283" target="_blank" rel="noopener" data-cta="booking_viator">Viatorで予約（英語）</a></li>
+<li><a href="https://www.klook.com/ja/activity/220330-blankedkyoto-hand-weaving-experience/" target="_blank" rel="noopener" data-cta="booking_klook">Klookで予約（Reserve for English）</a></li>
+<li><a href="https://www.viator.com/tours/Kyoto/Kyoto-Mindful-Weaving-and-Omamori-Crafting/d332-352022P283" target="_blank" rel="noopener" data-cta="booking_viator">Viatorで予約（Reserve for English）</a></li>
 <li><a href="https://e.japanticket.com/shops/7378" target="_blank" rel="noopener" data-cta="booking_japanticket">JapanTicketで予約</a></li>
 <li><a href="https://www.instagram.com/blanked_kyoto/" target="_blank" rel="noopener" data-cta="instagram">Instagram</a></li>
 <li><a href="https://maps.app.goo.gl/e8Q8v5cXw3HngSYQ9" target="_blank" rel="noopener" data-cta="map">Google マップ</a></li>

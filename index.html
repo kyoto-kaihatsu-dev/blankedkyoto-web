@@ -409,7 +409,7 @@ BLANKED KYOTOは、1951年創業の織物会社を前身とする有限会社ナ
 <thead><tr><th scope="col">日付</th><th scope="col">10:00</th><th scope="col">12:00</th><th scope="col">14:00</th><th scope="col">16:00</th><th scope="col">18:00</th></tr></thead>
 <tbody id="availability-body"></tbody>
 </table>
-<p class="note">○ 空きあり／△ 残りわずか／× 満席／− 定休日・終了。空き状況は目安です（約10分ごとに更新）。お電話・店頭でのご予約分は反映されない場合があります。○・△をタップすると、その日時の予約（じゃらん）に進めます。<span id="availability-updated"></span></p>
+<p class="note">○ 空きあり／△ ご予約が入っております／× 満席／◇ リクエスト予約（4名様〜、要相談）／− 定休日・終了。空き状況は目安です（約10分ごとに更新）。お電話・店頭でのご予約分は反映されない場合があります。○・△をタップすると、その日時の予約（じゃらん）に進めます。<span id="availability-updated"></span></p>
 <p><a class="cta" href="/booking">ご予約はこちら</a></p>
 </div>
 <script>
@@ -445,7 +445,7 @@ BLANKED KYOTOは、1951年創業の織物会社を前身とする有限会社ナ
     if(!availJ||!availJ.table) return;
     var rows=availJ.table.rows; if(!rows||rows.length<3) return;
     var links=linkMap();
-    var sym={open:'\u25cb',few:'\u25b3',full:'\u00d7',closed:'\u2212',past:'\u2212'};
+    var sym={open:'\u25cb',few:'\u25b3',full:'\u00d7',closed:'\u2212',past:'\u2212',request:'\u25c7'};
     var tb=document.getElementById('availability-body'); var html='';
     for(var i=2;i<rows.length;i++){
       var c=rows[i].c; if(!c||!c[0]||!c[0].v) continue;
@@ -622,11 +622,11 @@ BLANKED KYOTOは、1951年創業の織物会社を前身とする有限会社ナ
 <p>当店は、南座から徒歩約1分、花見小路から徒歩約2分、八坂神社から徒歩約5分の場所にあります。参拝や街歩きの合間に、30分のしおりコースや60分のお守りコースを組み込むことができます。</p>
 <p>祇園周辺で楽しめる体験をカテゴリ別にまとめた<a href="/gion-guide">祇園の体験ガイド</a>と、所要時間・価格・立地で比較する<a href="/kyoto-experience-guide">京都の体験の選び方</a>もご覧ください。</p>
 
-<h2>LINEで最新情報を受け取る</h2>
+<h2>LINEで店舗スタッフに問い合わせる</h2>
 
 <div class="follow-grid">
 <div class="follow-item">
-<p>BLANKED KYOTOの公式LINEです。最新情報の受け取りに、ぜひ友だち追加してください。</p>
+<p>BLANKED KYOTOの公式LINEです。ご質問やご予約は、こちらから店舗スタッフへ直接お問い合わせいただけます。</p>
 <a class="cta" href="https://line.me/R/ti/p/@546xiysy" target="_blank" rel="noopener" data-cta="line">友だち追加</a>
 <p class="follow-id">@546xiysy</p>
 </div>
@@ -671,8 +671,8 @@ BLANKED KYOTOは、1951年創業の織物会社を前身とする有限会社ナ
 <p class="footer-heading">ご予約・SNS</p>
 <ul>
 <li><a href="https://www.jalan.net/activity/official/spt_guide000000231178/" target="_blank" rel="noopener" data-cta="booking_jalan">じゃらんnetで予約</a></li>
-<li><a href="https://www.klook.com/ja/activity/220330-blankedkyoto-hand-weaving-experience/" target="_blank" rel="noopener" data-cta="booking_klook">Klookで予約</a></li>
-<li><a href="https://www.viator.com/tours/Kyoto/Kyoto-Mindful-Weaving-and-Omamori-Crafting/d332-352022P283" target="_blank" rel="noopener" data-cta="booking_viator">Viatorで予約（英語）</a></li>
+<li><a href="https://www.klook.com/ja/activity/220330-blankedkyoto-hand-weaving-experience/" target="_blank" rel="noopener" data-cta="booking_klook">Klookで予約（Reserve for English）</a></li>
+<li><a href="https://www.viator.com/tours/Kyoto/Kyoto-Mindful-Weaving-and-Omamori-Crafting/d332-352022P283" target="_blank" rel="noopener" data-cta="booking_viator">Viatorで予約（Reserve for English）</a></li>
 <li><a href="https://e.japanticket.com/shops/7378" target="_blank" rel="noopener" data-cta="booking_japanticket">JapanTicketで予約</a></li>
 <li><a href="https://www.instagram.com/blanked_kyoto/" target="_blank" rel="noopener" data-cta="instagram">Instagram</a></li>
 <li><a href="https://maps.app.goo.gl/e8Q8v5cXw3HngSYQ9" target="_blank" rel="noopener" data-cta="map">Google マップ</a></li>
